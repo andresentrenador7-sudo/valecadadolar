@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Todos mis productos · Vale Cada Dólar</title>
+<meta name="claude:search" content="Página de enlaces del canal Vale Cada Dólar con todos los productos virales de Amazon recomendados en sus videos. Cada tarjeta muestra el producto, por qué vale la pena, su precio aproximado y un botón para verlo en Amazon. Diseño verde oscuro con dorado, estilo link-in-bio.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b2a1e;--card:#123b2b;--line:#1c5640;--ink:#f6f1e4;--mut:#bcd0c4;--gold:#e2bd62;--gold2:#f2d58a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+header{background:radial-gradient(120% 90% at 50% 0%,#1c5640 0%,#0b2a1e 70%);padding:44px 16px 30px;text-align:center}
+.logo{width:84px;height:84px;margin:0 auto 14px}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.05;margin:0 0 10px;font-weight:800}
+h1 b{color:var(--gold)}
+header p{margin:0 auto;max-width:34em;color:var(--mut)}
+.yt{display:inline-block;margin-top:18px;color:var(--bg);background:var(--gold);padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none}
+main{max-width:720px;margin:0 auto;padding:22px 16px 40px;display:grid;gap:14px}
+.p{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.n{width:52px;height:52px;border-radius:14px;background:var(--bg);border:2px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-weight:800;font-size:20px}
+.p h2{margin:0;font-size:18px;line-height:1.25}
+.tag{display:inline-block;font-size:13px;color:var(--gold2);margin:2px 0 6px}
+.p p{margin:0 0 12px;color:var(--mut);font-size:15px}
+.p a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--gold);color:#0b2a1e;font-weight:800;text-decoration:none}
+.p a:focus-visible,.yt:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.new{border-color:var(--gold)}
+footer{max-width:720px;margin:0 auto;padding:0 16px 40px;color:var(--mut);font-size:13px;text-align:center}
+</style></head><body>
+<header>
+<svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#0b2a1e" stroke="#e2bd62" stroke-width="3"/><path d="M28 50 l14 16 l30 -36" fill="none" stroke="#e2bd62" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="70" cy="68" r="11" fill="#e2bd62"/><text x="70" y="73" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="14" fill="#0b2a1e">$</text></svg>
+<h1>Todos mis productos<br><b>que sí valen cada dólar</b></h1>
+<p>Los productos virales de Amazon que recomiendo en mis videos. Toca el que viste para ir directo a Amazon.</p>
+<a class="yt" href="https://www.youtube.com/@valecadadolaroficial">Ver el canal en YouTube</a>
+</header>
+<main id="list"></main>
+<footer>#publicidad · Como Asociado de Amazon, gano con las compras que califican. Los precios cambian; revisa el precio actual en Amazon.</footer>
+<script>
+{
+const T='valecadadolar-20';
+const items=[
+ {t:'Lámpara de atardecer',c:'Hogar',d:'Proyecta un atardecer en tu pared: 16 colores, control remoto y cabezal giratorio.',u:'https://www.amazon.com/s?k=sunset+lamp+projector&tag='+T,nw:1},
+ {t:'Botella Owala FreeSip 24 oz',c:'Regalo',d:'Tomas con pitillo o por el pico y mantiene el frío hasta 24 horas.',u:'https://www.amazon.com/dp/B085DTZQNZ?tag='+T},
+ {t:'Picador Fullstar 4 en 1',c:'Cocina',d:'Cuatro cuchillas: picas en segundos y se acabaron las lágrimas con la cebolla.',u:'https://www.amazon.com/dp/B0764HS4SL?tag='+T},
+ {t:'medicube Zero Pore Pad 2.0',c:'Skincare coreano',d:'Discos de doble cara: un lado exfolia y el otro suaviza.',u:'https://www.amazon.com/dp/B09V7Z4TJG?tag='+T},
+ {t:'LANEIGE Lip Sleeping Mask',c:'Belleza',d:'Te la pones antes de dormir y amaneces con los labios suaves.',u:'https://www.amazon.com/dp/B07XXPHQZK?tag='+T},
+ {t:'Apple AirTag',c:'Tecnología',d:'Encuentra tus llaves, tu maleta o tu mochila desde el iPhone.',u:'https://www.amazon.com/dp/B0933BVK6T?tag='+T}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+document.getElementById('list').innerHTML=items.map((x,i)=>`<article class="p${x.nw?' new':''}"><div class="n">${i+1}</div><div><h2>${esc(x.t)}</h2><span class="tag">${x.nw?'Nuevo · ':''}${esc(x.c)}</span><p>${esc(x.d)}</p><a href="${esc(x.u)}" target="_blank" rel="noopener sponsored">Ver en Amazon</a></div></article>`).join('');
+}
+</script>
+</body></html>
